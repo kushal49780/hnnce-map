@@ -1,212 +1,143 @@
 // 1. Campus Nodes: Name, Floor/Zone, Latitude, Longitude, Details
 const nodes = {
+  // Active Entry Gates & Rear Facilities
   MAIN_GATE:    { name: "Main Gate (Front Entrance)", floor: "Primary Entry for All", lat: 12.92480, lng: 77.57825, desc: "Primary Front Entrance Gate for all students, staff, and visitors." },
   CANTEEN:      { name: "College Canteen", floor: "Behind Main (Left)", lat: 12.92475, lng: 77.57855, desc: "Behind Main Block, on the Left of Canteen Gate. Open 8 AM - 6 PM." },
   CANTEEN_GATE: { name: "Canteen Gate", floor: "Behind Main Block", lat: 12.92472, lng: 77.57862, desc: "Gate behind Engineering Main Block (Canteen on Left, ATM on Right)." },
   ATM:          { name: "Campus ATM", floor: "Behind Main (Right)", lat: 12.92470, lng: 77.57868, desc: "Behind Main Block, on the Right of Canteen Gate. Open 24/7." },
 
-  B_PHYSICS:    { name: "Physics Lab", floor: "Basement (-1)", lat: 12.92485, lng: 77.57843, desc: "Engineering Physics Lab in Main Building Basement." },
-  B_CLASS:      { name: "Basement Classrooms", floor: "Basement (-1)", lat: 12.92485, lng: 77.57845, desc: "Lecture classrooms in the Basement." },
+  // Dedicated Lift / Elevator Nodes (Basement -1 to 3rd Floor Terrace)
+  LIFT_B:       { name: "Main Building Lift (Basement)", floor: "Basement (-1)", lat: 12.92485, lng: 77.57845, desc: "Elevator access in Basement (-1) connecting all floors up to 3rd Floor Terrace." },
+  LIFT_GF:      { name: "Main Building Lift (Ground Floor)", floor: "Ground Floor", lat: 12.92485, lng: 77.57845, desc: "Elevator access on Ground Floor connecting Basement (-1) up to 3rd Floor Terrace." },
+  LIFT_1F:      { name: "Main Building Lift (1st Floor)", floor: "1st Floor", lat: 12.92485, lng: 77.57845, desc: "Elevator access on 1st Floor connecting Basement (-1) up to 3rd Floor Terrace." },
+  LIFT_2F:      { name: "Main Building Lift (2nd Floor)", floor: "2nd Floor", lat: 12.92485, lng: 77.57845, desc: "Elevator access on 2nd Floor connecting Basement (-1) up to 3rd Floor Terrace." },
+  LIFT_3F:      { name: "Main Building Lift (3rd Floor)", floor: "3rd Floor (Terrace)", lat: 12.92485, lng: 77.57845, desc: "Top elevator stop on 3rd Floor Terrace." },
+
+  // Basement (-1) — Left & Right Wings
+  B_LEFT_CLASS: { name: "Classrooms B001 & B006 (Left)", floor: "Basement (-1) Left", lat: 12.92485, lng: 77.57843, desc: "Basement Left Side: Lecture Classrooms B001 and B006." },
+  B_PHYSICS:    { name: "Physics Lab (Left)", floor: "Basement (-1) Left", lat: 12.92485, lng: 77.57843, desc: "Engineering Physics Lab in Main Building Basement (Left Side)." },
+  B_RIGHT_CLASS:{ name: "Classrooms B004 & B005 (Right)", floor: "Basement (-1) Right", lat: 12.92485, lng: 77.57847, desc: "Basement Right Side: Lecture Classrooms B004 and B005." },
   B_LIBRARY:    { name: "Central Library", floor: "Basement (-1)", lat: 12.92485, lng: 77.57847, desc: "Main Library, reading room & VTU digital journals in Basement." },
 
-  G_OFFICE:     { name: "Admin Office (Left)", floor: "Ground Floor", lat: 12.92485, lng: 77.57843, desc: "Ground Floor Left: Principal Office, Admissions, Accounts & Exam Cell." },
-  G_WASHROOM:   { name: "Ground Washroom", floor: "Ground Floor", lat: 12.92485, lng: 77.57845, desc: "Washroom facility on the Ground Floor." },
-  G_MULTIMEDIA: { name: "Multimedia Hall (Right)", floor: "Ground Floor", lat: 12.92485, lng: 77.57847, desc: "Ground Floor Right: A/C Multimedia Seminar Hall." },
+  // Ground Floor
+  G_OFFICE:     { name: "Admin Office & Board Room (Left)", floor: "Ground Floor", lat: 12.92485, lng: 77.57843, desc: "Ground Floor Left: Principal Office, Board Room, Admissions & Accounts." },
+  G_WASHROOM:   { name: "Ground Floor Washroom", floor: "Ground Floor", lat: 12.92485, lng: 77.57845, desc: "Washroom facility on the Ground Floor." },
+  G_MULTIMEDIA: { name: "Multimedia Hall & BVJ Center (Right)", floor: "Ground Floor", lat: 12.92485, lng: 77.57847, desc: "Ground Floor Right: A/C Multimedia Seminar Hall & BVJ Science Center." },
 
+  // 1st Floor
   F1_CHEM:      { name: "Chemistry Lab", floor: "1st Floor", lat: 12.92485, lng: 77.57843, desc: "Engineering Chemistry Lab on the 1st Floor." },
   F1_CSE:       { name: "Computer Science Lab", floor: "1st Floor", lat: 12.92485, lng: 77.57845, desc: "CSE Programming & Data Structures Lab on the 1st Floor." },
-  F1_STAFF:     { name: "1st Floor Staff & WR", floor: "1st Floor", lat: 12.92485, lng: 77.57847, desc: "1st Floor Faculty Staffroom and Washroom." },
+  F1_STAFF:     { name: "1st Floor Staff & Washroom", floor: "1st Floor", lat: 12.92485, lng: 77.57847, desc: "1st Floor Faculty Staffroom and Washroom." },
 
-  F2_CLASS:     { name: "2nd Floor Classrooms", floor: "2nd Floor", lat: 12.92485, lng: 77.57844, desc: "Engineering lecture classrooms on the 2nd Floor." },
-  F2_STAFF:     { name: "2nd Floor Staff & WR", floor: "2nd Floor", lat: 12.92485, lng: 77.57846, desc: "2nd Floor Faculty Staffroom and Washroom." },
-  F3_TERRACE:   { name: "3rd Floor Terrace", floor: "3rd Floor (Top)", lat: 12.92485, lng: 77.57845, desc: "Open Terrace on the 3rd Floor of Main Building." },
+  // 2nd Floor — Left & Right Wings
+  F2_LEFT_CLASS:{ name: "Classrooms S003, S004 & S005 (Left)", floor: "2nd Floor Left", lat: 12.92485, lng: 77.57843, desc: "2nd Floor Left Side: Engineering Classrooms S003, S004, and S005." },
+  F2_RIGHT_CLASS:{ name: "Classrooms S01-A & S01-B (Right)", floor: "2nd Floor Right", lat: 12.92485, lng: 77.57847, desc: "2nd Floor Right Side: Engineering Classrooms S01-A and S01-B." },
+  F2_STAFF:     { name: "2nd Floor Staff & Washroom", floor: "2nd Floor", lat: 12.92485, lng: 77.57845, desc: "2nd Floor Faculty Staffroom and Washroom." },
 
+  // 3rd Floor (Top)
+  F3_TERRACE:   { name: "3rd Floor Terrace", floor: "3rd Floor (Top)", lat: 12.92485, lng: 77.57845, desc: "Open Terrace on the 3rd Floor of Engineering Main Building." },
+
+  // Rear & Adjacent Blocks
   BACK_GATE:    { name: "Back Gate (Rear)", floor: "Rear Access", lat: 12.92578, lng: 77.57902, desc: "Rear gate opening directly in front of the MCA Block." },
-  MCA_BLOCK:    { name: "MCA Block (3rd Sem/Lab)", floor: "In Front of Back Gate", lat: 12.92555, lng: 77.57865, desc: "3rd Sem classrooms (Right & Left), Staffroom (Left) & MCA Computer Lab." },
-  SPORTS_ROOM:  { name: "Sports Room & WR", floor: "Below MCA Block", lat: 12.92545, lng: 77.57865, desc: "Located below MCA Block: Sports equipment room and washrooms." },
+  MCA_BLOCK:    { name: "MCA Block (3rd Sem Class & Lab)", floor: "In Front of Back Gate", lat: 12.92555, lng: 77.57865, desc: "3rd Sem classrooms, Staffroom (Right) & MCA Computer Labs." },
+  SPORTS_ROOM:  { name: "Sports Room & Washroom", floor: "Below MCA Block", lat: 12.92545, lng: 77.57865, desc: "Located below MCA Block: Indoor Sports equipment room and washrooms." },
   GROUND:       { name: "College Ground", floor: "Right of Campus", lat: 12.925572, lng: 77.579086, desc: "Spacious outdoor College Ground on the right side of the campus." },
   DEGREE_BLOCK: { name: "Degree Block (Left)", floor: "Past MCA (Left)", lat: 12.92485, lng: 77.57895, desc: "Walk a few steps past MCA Block — Degree Block is on the Left." },
   PUC_BLOCK:    { name: "PUC Block (Right)", floor: "Past MCA (Right)", lat: 12.92485, lng: 77.57925, desc: "Walk a few steps past MCA Block — PUC Block is on the Right." }
 };
 
-// 2. Campus Connections
+// 2. Campus Walkways, Stairs (flat: false) & Lift Shafts (flat: true)
 const edges = [
-  { u: "MAIN_GATE", v: "G_OFFICE", w: 20, flat: true },
-  { u: "CANTEEN_GATE", v: "CANTEEN", w: 15, flat: true },
-  { u: "CANTEEN_GATE", v: "ATM", w: 15, flat: true },
-  { u: "B_LIBRARY", v: "CANTEEN_GATE", w: 20, flat: true },
-  { u: "G_OFFICE", v: "G_WASHROOM", w: 18, flat: true },
-  { u: "G_WASHROOM", v: "G_MULTIMEDIA", w: 18, flat: true },
-  { u: "G_OFFICE", v: "B_PHYSICS", w: 20, flat: true },
-  { u: "B_PHYSICS", v: "B_CLASS", w: 18, flat: true },
-  { u: "B_CLASS", v: "B_LIBRARY", w: 18, flat: true },
-  { u: "G_MULTIMEDIA", v: "B_LIBRARY", w: 20, flat: false },
-  { u: "G_OFFICE", v: "F1_CHEM", w: 20, flat: true },
-  { u: "F1_CHEM", v: "F1_CSE", w: 18, flat: true },
-  { u: "F1_CSE", v: "F1_STAFF", w: 18, flat: true },
-  { u: "G_MULTIMEDIA", v: "F1_STAFF", w: 20, flat: false },
-  { u: "F1_CHEM", v: "F2_CLASS", w: 20, flat: true },
-  { u: "F2_CLASS", v: "F2_STAFF", w: 22, flat: true },
-  { u: "F1_STAFF", v: "F2_STAFF", w: 20, flat: false },
-  { u: "F2_CLASS", v: "F3_TERRACE", w: 20, flat: false },
-  { u: "F2_STAFF", v: "F3_TERRACE", w: 20, flat: false },
-  { u: "G_MULTIMEDIA", v: "MCA_BLOCK", w: 45, flat: true },
-  { u: "CANTEEN_GATE", v: "DEGREE_BLOCK", w: 40, flat: true },
-  { u: "BACK_GATE", v: "MCA_BLOCK", w: 20, flat: true },
-  { u: "BACK_GATE", v: "GROUND", w: 40, flat: true },
-  { u: "MCA_BLOCK", v: "SPORTS_ROOM", w: 15, flat: false },
-  { u: "MCA_BLOCK", v: "GROUND", w: 35, flat: true },
-  { u: "SPORTS_ROOM", v: "DEGREE_BLOCK", w: 30, flat: true },
-  { u: "SPORTS_ROOM", v: "PUC_BLOCK", w: 35, flat: true },
-  { u: "DEGREE_BLOCK", v: "PUC_BLOCK", w: 25, flat: true }
+  // Ground-level campus connections (all flat: true)
+  { a: "MAIN_GATE", b: "G_OFFICE", dist: 25, flat: true },
+  { a: "G_OFFICE", b: "G_WASHROOM", dist: 12, flat: true },
+  { a: "G_WASHROOM", b: "G_MULTIMEDIA", dist: 15, flat: true },
+  { a: "G_OFFICE", b: "LIFT_GF", dist: 10, flat: true },
+  { a: "G_WASHROOM", b: "LIFT_GF", dist: 8, flat: true },
+  { a: "G_MULTIMEDIA", b: "CANTEEN_GATE", dist: 22, flat: true },
+  { a: "CANTEEN_GATE", b: "CANTEEN", dist: 10, flat: true },
+  { a: "CANTEEN_GATE", b: "ATM", dist: 10, flat: true },
+
+  // Dedicated Lift Shaft (Basement -1 <-> GF <-> 1F <-> 2F <-> 3F Terrace) — all flat: true
+  { a: "LIFT_B", b: "LIFT_GF", dist: 12, flat: true },
+  { a: "LIFT_GF", b: "LIFT_1F", dist: 12, flat: true },
+  { a: "LIFT_1F", b: "LIFT_2F", dist: 12, flat: true },
+  { a: "LIFT_2F", b: "LIFT_3F", dist: 12, flat: true },
+
+  // Basement (-1) corridors (flat: true) & Stairs to Ground Floor (flat: false)
+  { a: "LIFT_B", b: "B_LEFT_CLASS", dist: 10, flat: true },
+  { a: "B_LEFT_CLASS", b: "B_PHYSICS", dist: 10, flat: true },
+  { a: "LIFT_B", b: "B_RIGHT_CLASS", dist: 10, flat: true },
+  { a: "B_RIGHT_CLASS", b: "B_LIBRARY", dist: 10, flat: true },
+  { a: "G_OFFICE", b: "B_PHYSICS", dist: 18, flat: false },
+
+  // 1st Floor corridors (flat: true) & Stairs from Ground Floor (flat: false)
+  { a: "LIFT_1F", b: "F1_CHEM", dist: 10, flat: true },
+  { a: "F1_CHEM", b: "F1_CSE", dist: 15, flat: true },
+  { a: "F1_CSE", b: "F1_STAFF", dist: 12, flat: true },
+  { a: "LIFT_1F", b: "F1_CSE", dist: 10, flat: true },
+  { a: "G_OFFICE", b: "F1_CHEM", dist: 18, flat: false },
+
+  // 2nd Floor corridors (flat: true) & Stairs from 1st Floor (flat: false)
+  { a: "LIFT_2F", b: "F2_LEFT_CLASS", dist: 10, flat: true },
+  { a: "LIFT_2F", b: "F2_RIGHT_CLASS", dist: 10, flat: true },
+  { a: "F2_LEFT_CLASS", b: "F2_STAFF", dist: 12, flat: true },
+  { a: "F2_RIGHT_CLASS", b: "F2_STAFF", dist: 12, flat: true },
+  { a: "F1_CHEM", b: "F2_LEFT_CLASS", dist: 18, flat: false },
+
+  // 3rd Floor Terrace (flat: true from Lift) & Stairs from 2nd Floor (flat: false)
+  { a: "LIFT_3F", b: "F3_TERRACE", dist: 8, flat: true },
+  { a: "F2_STAFF", b: "F3_TERRACE", dist: 18, flat: false },
+
+  // Rear Campus & Adjacent Blocks (all flat: true)
+  { a: "CANTEEN_GATE", b: "MCA_BLOCK", dist: 45, flat: true },
+  { a: "BACK_GATE", b: "MCA_BLOCK", dist: 15, flat: true },
+  { a: "MCA_BLOCK", b: "SPORTS_ROOM", dist: 12, flat: true },
+  { a: "MCA_BLOCK", b: "GROUND", dist: 35, flat: true },
+  { a: "MCA_BLOCK", b: "DEGREE_BLOCK", dist: 30, flat: true },
+  { a: "DEGREE_BLOCK", b: "PUC_BLOCK", dist: 20, flat: true }
 ];
 
-// 3. Build Connections & Populate Dropdowns
-const connections = {};
+// 3. Populate Dropdowns & Facility Directory
 const startSel = document.getElementById("start");
 const endSel = document.getElementById("end");
-const mapFrame = document.getElementById("gmapFrame");
+const listEl = document.getElementById("facilityList");
 
-for (let id in nodes) {
-  connections[id] = [];
-  let item = nodes[id];
-  startSel.add(new Option(item.name + " (" + item.floor + ")", id));
-  endSel.add(new Option(item.name + " (" + item.floor + ")", id));
+Object.keys(nodes).forEach(key => {
+  let label = `${nodes[key].name} (${nodes[key].floor})`;
+  startSel.add(new Option(label, key));
+  endSel.add(new Option(label, key));
+});
+startSel.value = "MAIN_GATE";
+endSel.value = "F2_LEFT_CLASS";
+
+function renderFacilities(filter = "") {
+  listEl.innerHTML = "";
+  Object.keys(nodes).forEach(key => {
+    let n = nodes[key];
+    if (n.name.toLowerCase().includes(filter.toLowerCase()) ||
+        n.floor.toLowerCase().includes(filter.toLowerCase()) ||
+        n.desc.toLowerCase().includes(filter.toLowerCase())) {
+      let li = document.createElement("li");
+      li.innerHTML = `<strong>${n.name}</strong> <span class="badge">${n.floor}</span><br><small>${n.desc}</small>`;
+      li.onclick = () => {
+        focusMap(n.lat, n.lng);
+        document.getElementById("facilityInfo").innerHTML =
+          `<b>${n.name}</b> (${n.floor})<br>${n.desc}<br><small>GPS: ${n.lat}, ${n.lng}</small>`;
+      };
+      listEl.appendChild(li);
+    }
+  });
 }
-endSel.value = "F1_CSE";
+renderFacilities();
 
-for (let i = 0; i < edges.length; i++) {
-  let e = edges[i];
-  connections[e.u].push({ to: e.v, w: e.w, flat: e.flat });
-  connections[e.v].push({ to: e.u, w: e.w, flat: e.flat });
-}
+document.getElementById("searchBox").addEventListener("input", e => renderFacilities(e.target.value));
 
-// 4. Queue-Based Route Finder (3rd Sem Data Structures - FIFO Queue)
+// 4. Shortest Path Finder using First-In, First-Out (FIFO) Queue (1BCS305)
 function findRoute() {
-  const start = startSel.value;
-  const end = endSel.value;
-  const noStairs = document.getElementById("noStairs").checked;
-  const out = document.getElementById("output");
+  let start = startSel.value;
+  let end = endSel.value;
+  let avoidStairs = document.getElementById("avoidStairs").checked;
 
   if (start === end) {
-    out.innerHTML = "You are already at <b>" + nodes[start].name + "</b>.";
-    focusMap(nodes[start].lat, nodes[start].lng);
-    return;
-  }
-
-  const queue = [{ curr: start, path: [start], totalDist: 0 }];
-  const visited = [start];
-
-  while (queue.length > 0) {
-    let step = queue.shift();
-
-    if (step.curr === end) {
-      let distText = step.totalDist >= 1000 ? (step.totalDist / 1000).toFixed(2) + " km" : step.totalDist + " m";
-      let mins = Math.max(1, Math.ceil(step.totalDist / 60));
-
-      let html = "<b>Distance:</b> " + distText + " (~" + mins + " min walk)<br><b>Step-by-Step Route:</b><br>";
-      for (let i = 0; i < step.path.length; i++) {
-        let id = step.path[i];
-        html += (i + 1) + ". " + nodes[id].name + " <i>(" + nodes[id].floor + ")</i><br>";
-      }
-
-      out.innerHTML = html;
-      showInfo(end);
-      focusMap(nodes[end].lat, nodes[end].lng);
-      return;
-    }
-
-    let neighbors = connections[step.curr];
-    for (let i = 0; i < neighbors.length; i++) {
-      let edge = neighbors[i];
-      if (noStairs && !edge.flat) continue;
-      if (visited.indexOf(edge.to) === -1) {
-        visited.push(edge.to);
-        queue.push({
-          curr: edge.to,
-          path: step.path.concat([edge.to]),
-          totalDist: step.totalDist + edge.w
-        });
-      }
-    }
-  }
-
-  out.innerHTML = "No lift/flat-only route available for this destination.";
-}
-
-// 5. Load OpenStreetMap Embed Safely
-function focusMap(lat, lng) {
-  let d = 0.0008;
-  let base = "https://openstreetmap.org";
-  let path = "/export/embed.html?bbox=";
-  let coords = (lng - d) + "," + (lat - d) + "," + (lng + d) + "," + (lat + d);
-  let pin = "&layer=mapnik&marker=" + lat + "," + lng;
-  mapFrame.src = base + path + coords + pin;
-}
-
-function locateUser() {
-  if (!navigator.geolocation) {
-    alert("GPS is not supported by your browser.");
-    return;
-  }
-  navigator.geolocation.getCurrentPosition(
-    function(pos) {
-      let uLat = pos.coords.latitude;
-      let uLng = pos.coords.longitude;
-      let dest = nodes[endSel.value];
-
-      // Calculate straight-line GPS distance in meters using Haversine formula
-      let R = 6371000;
-      let dLat = (dest.lat - uLat) * Math.PI / 180;
-      let dLng = (dest.lng - uLng) * Math.PI / 180;
-      let a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-              Math.cos(uLat * Math.PI / 180) * Math.cos(dest.lat * Math.PI / 180) *
-              Math.sin(dLng / 2) * Math.sin(dLng / 2);
-      let dist = Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
-
-      let distText = dist >= 1000 ? (dist / 1000).toFixed(2) + " km" : dist + " m";
-      let walkMins = Math.max(1, Math.ceil(dist / 60));
-
-      focusMap(uLat, uLng);
-      document.getElementById("output").innerHTML =
-        "<b>Your Live GPS:</b> " + uLat.toFixed(5) + ", " + uLng.toFixed(5) +
-        "<br><b>Distance to " + dest.name + ":</b> " + distText + " (~" + walkMins + " min walk)";
-    },
-    function() {
-      alert("Please allow Location access in your browser to calculate live GPS distance.");
-    }
-  );
-}
-function recenterCampus() {
-  focusMap(12.925572, 77.579086);
-  document.getElementById("output").innerHTML = "Map recentered to HNN College of Engineering Campus.";
-}
-
-function showInfo(id) {
-  const item = nodes[id];
-  document.getElementById("info").innerHTML =
-    "<b>" + item.name + "</b> (" + item.floor + ")<br>" + item.desc +
-    "<br><small><b>GPS:</b> " + item.lat + ", " + item.lng + "</small>";
-}
-
-function searchPlace() {
-  const q = document.getElementById("search").value.toLowerCase();
-  if (!q) return;
-  for (let id in nodes) {
-    let item = nodes[id];
-    if (item.name.toLowerCase().indexOf(q) !== -1 ||
-        item.floor.toLowerCase().indexOf(q) !== -1 ||
-        item.desc.toLowerCase().indexOf(q) !== -1) {
-      showInfo(id);
-      focusMap(item.lat, item.lng);
-      break;
-    }
-  }
-}
-
-// Load campus map automatically on page open
-function recenterCampus() {
-  focusMap(12.92472, 77.57822);
-  document.getElementById("output").innerHTML = "Map recentered to HNN College of Engineering.";
-}
-recenterCampus();
+    document.getElementById("output").innerHTML = `You are already at <b>${nodes[start].name}</b>.`;
