@@ -31,48 +31,32 @@ const nodes = {
 };
 
 const edges = [
-  { a: "MAIN_GATE", b: "G_OFFICE", dist: 25, flat: true },
-  { a: "G_OFFICE", b: "G_WASHROOM", dist: 12, flat: true },
-  { a: "G_WASHROOM", b: "G_MULTIMEDIA", dist: 15, flat: true },
-  { a: "G_OFFICE", b: "LIFT_GF", dist: 10, flat: true },
-  { a: "G_WASHROOM", b: "LIFT_GF", dist: 8, flat: true },
-  { a: "G_MULTIMEDIA", b: "CANTEEN_GATE", dist: 22, flat: true },
-  { a: "CANTEEN_GATE", b: "CANTEEN", dist: 10, flat: true },
-  { a: "CANTEEN_GATE", b: "ATM", dist: 10, flat: true },
-  { a: "LIFT_B", b: "LIFT_GF", dist: 12, flat: true },
-  { a: "LIFT_GF", b: "LIFT_1F", dist: 12, flat: true },
-  { a: "LIFT_1F", b: "LIFT_2F", dist: 12, flat: true },
-  { a: "LIFT_2F", b: "LIFT_3F", dist: 12, flat: true },
-  { a: "LIFT_B", b: "B_LEFT_CLASS", dist: 10, flat: true },
-  { a: "B_LEFT_CLASS", b: "B_PHYSICS", dist: 10, flat: true },
-  { a: "LIFT_B", b: "B_RIGHT_CLASS", dist: 10, flat: true },
-  { a: "B_RIGHT_CLASS", b: "B_LIBRARY", dist: 10, flat: true },
-  { a: "G_OFFICE", b: "B_PHYSICS", dist: 18, flat: false },
-  { a: "LIFT_1F", b: "F1_CHEM", dist: 10, flat: true },
-  { a: "F1_CHEM", b: "F1_CSE", dist: 15, flat: true },
-  { a: "F1_CSE", b: "F1_STAFF", dist: 12, flat: true },
-  { a: "LIFT_1F", b: "F1_CSE", dist: 10, flat: true },
-  { a: "G_OFFICE", b: "F1_CHEM", dist: 18, flat: false },
-  { a: "LIFT_2F", b: "F2_LEFT_CLASS", dist: 10, flat: true },
-  { a: "LIFT_2F", b: "F2_RIGHT_CLASS", dist: 10, flat: true },
-  { a: "F2_LEFT_CLASS", b: "F2_STAFF", dist: 12, flat: true },
-  { a: "F2_RIGHT_CLASS", b: "F2_STAFF", dist: 12, flat: true },
-  { a: "F1_CHEM", b: "F2_LEFT_CLASS", dist: 18, flat: false },
-  { a: "LIFT_3F", b: "F3_TERRACE", dist: 8, flat: true },
-  { a: "F2_STAFF", b: "F3_TERRACE", dist: 18, flat: false },
-  { a: "CANTEEN_GATE", b: "MCA_BLOCK", dist: 45, flat: true },
-  { a: "BACK_GATE", b: "MCA_BLOCK", dist: 15, flat: true },
-  { a: "MCA_BLOCK", b: "SPORTS_ROOM", dist: 12, flat: true },
-  { a: "MCA_BLOCK", b: "GROUND", dist: 35, flat: true },
-  { a: "MCA_BLOCK", b: "DEGREE_BLOCK", dist: 30, flat: true },
+  { a: "MAIN_GATE", b: "G_OFFICE", dist: 25, flat: true }, { a: "G_OFFICE", b: "G_WASHROOM", dist: 12, flat: true },
+  { a: "G_WASHROOM", b: "G_MULTIMEDIA", dist: 15, flat: true }, { a: "G_OFFICE", b: "LIFT_GF", dist: 10, flat: true },
+  { a: "G_WASHROOM", b: "LIFT_GF", dist: 8, flat: true }, { a: "G_MULTIMEDIA", b: "CANTEEN_GATE", dist: 22, flat: true },
+  { a: "CANTEEN_GATE", b: "CANTEEN", dist: 10, flat: true }, { a: "CANTEEN_GATE", b: "ATM", dist: 10, flat: true },
+  { a: "LIFT_B", b: "LIFT_GF", dist: 12, flat: true }, { a: "LIFT_GF", b: "LIFT_1F", dist: 12, flat: true },
+  { a: "LIFT_1F", b: "LIFT_2F", dist: 12, flat: true }, { a: "LIFT_2F", b: "LIFT_3F", dist: 12, flat: true },
+  { a: "LIFT_B", b: "B_LEFT_CLASS", dist: 10, flat: true }, { a: "B_LEFT_CLASS", b: "B_PHYSICS", dist: 10, flat: true },
+  { a: "LIFT_B", b: "B_RIGHT_CLASS", dist: 10, flat: true }, { a: "B_RIGHT_CLASS", b: "B_LIBRARY", dist: 10, flat: true },
+  { a: "G_OFFICE", b: "B_PHYSICS", dist: 18, flat: false }, { a: "LIFT_1F", b: "F1_CHEM", dist: 10, flat: true },
+  { a: "F1_CHEM", b: "F1_CSE", dist: 15, flat: true }, { a: "F1_CSE", b: "F1_STAFF", dist: 12, flat: true },
+  { a: "LIFT_1F", b: "F1_CSE", dist: 10, flat: true }, { a: "G_OFFICE", b: "F1_CHEM", dist: 18, flat: false },
+  { a: "LIFT_2F", b: "F2_LEFT_CLASS", dist: 10, flat: true }, { a: "LIFT_2F", b: "F2_RIGHT_CLASS", dist: 10, flat: true },
+  { a: "F2_LEFT_CLASS", b: "F2_STAFF", dist: 12, flat: true }, { a: "F2_RIGHT_CLASS", b: "F2_STAFF", dist: 12, flat: true },
+  { a: "F1_CHEM", b: "F2_LEFT_CLASS", dist: 18, flat: false }, { a: "LIFT_3F", b: "F3_TERRACE", dist: 8, flat: true },
+  { a: "F2_STAFF", b: "F3_TERRACE", dist: 18, flat: false }, { a: "CANTEEN_GATE", b: "MCA_BLOCK", dist: 45, flat: true },
+  { a: "BACK_GATE", b: "MCA_BLOCK", dist: 15, flat: true }, { a: "MCA_BLOCK", b: "SPORTS_ROOM", dist: 12, flat: true },
+  { a: "MCA_BLOCK", b: "GROUND", dist: 35, flat: true }, { a: "MCA_BLOCK", b: "DEGREE_BLOCK", dist: 30, flat: true },
   { a: "DEGREE_BLOCK", b: "PUC_BLOCK", dist: 20, flat: true }
 ];
 
-const startSel = document.getElementById("start");
-const endSel = document.getElementById("end");
-const listEl = document.getElementById("facilityList");
-const outEl = document.getElementById("output");
+var startSel = document.getElementById("start");
+var endSel = document.getElementById("end");
+var outEl = document.getElementById("output");
+var infoEl = document.getElementById("info");
 if (outEl) outEl.style.whiteSpace = "pre-line";
+if (infoEl) infoEl.style.whiteSpace = "pre-line";
 
 Object.keys(nodes).forEach(function(key) {
   var label = nodes[key].name + " (" + nodes[key].floor + ")";
@@ -82,135 +66,39 @@ Object.keys(nodes).forEach(function(key) {
 startSel.value = "MAIN_GATE";
 endSel.value = "F2_LEFT_CLASS";
 
-function renderFacilities(filter) {
-  filter = filter || "";
-  listEl.innerHTML = "";
-  Object.keys(nodes).forEach(function(key) {
+function searchPlace() {
+  var q = document.getElementById("search").value.toLowerCase().trim();
+  if (!q) { infoEl.textContent = "Select or search a facility to view floor & GPS pin."; return; }
+  var matches = Object.keys(nodes).filter(function(key) {
     var n = nodes[key];
-    if (n.name.toLowerCase().includes(filter.toLowerCase()) ||
-        n.floor.toLowerCase().includes(filter.toLowerCase()) ||
-        n.desc.toLowerCase().includes(filter.toLowerCase())) {
-      var li = document.createElement("li");
-      li.style.whiteSpace = "pre-line";
-      li.textContent = n.name + " [" + n.floor + "]\n" + n.desc;
-      li.onclick = function() {
-        focusMap(n.lat, n.lng);
-        var infoEl = document.getElementById("facilityInfo");
-        if (infoEl) {
-          infoEl.style.whiteSpace = "pre-line";
-          infoEl.textContent = n.name + " (" + n.floor + ")\n" + n.desc + "\nGPS: " + n.lat + ", " + n.lng;
-        }
-      };
-      listEl.appendChild(li);
-    }
+    return n.name.toLowerCase().includes(q) || n.floor.toLowerCase().includes(q) || n.desc.toLowerCase().includes(q);
   });
+  if (matches.length === 0) { infoEl.textContent = "No matching room or facility found."; return; }
+  focusMap(nodes[matches[0]].lat, nodes[matches[0]].lng);
+  infoEl.textContent = matches.map(function(k) { return nodes[k].name + " (" + nodes[k].floor + ") - " + nodes[k].desc; }).join("\n\n");
 }
-renderFacilities();
-
-document.getElementById("searchBox").addEventListener("input", function(e) {
-  renderFacilities(e.target.value);
-});
 
 function findRoute() {
-  var start = startSel.value;
-  var end = endSel.value;
-  var avoidStairs = document.getElementById("avoidStairs").checked;
-
-  if (start === end) {
-    outEl.textContent = "You are already at " + nodes[start].name + ".";
-    focusMap(nodes[start].lat, nodes[start].lng);
-    return;
-  }
-
-  var queue = [[start]];
-  var visited = new Set([start]);
-  var foundPath = null;
-
+  var start = startSel.value, end = endSel.value, avoidStairs = document.getElementById("avoidStairs").checked;
+  if (start === end) { outEl.textContent = "You are already at " + nodes[start].name + "."; focusMap(nodes[start].lat, nodes[start].lng); return; }
+  var queue = [[start]], visited = new Set([start]), foundPath = null;
   while (queue.length > 0) {
-    var path = queue.shift();
-    var curr = path[path.length - 1];
-    if (curr === end) {
-      foundPath = path;
-      break;
-    }
+    var path = queue.shift(), curr = path[path.length - 1];
+    if (curr === end) { foundPath = path; break; }
     for (var i = 0; i < edges.length; i++) {
       var edge = edges[i];
       if (avoidStairs && !edge.flat) continue;
       var next = edge.a === curr ? edge.b : (edge.b === curr ? edge.a : null);
-      if (next && !visited.has(next)) {
-        visited.add(next);
-        queue.push(path.concat([next]));
-      }
+      if (next && !visited.has(next)) { visited.add(next); queue.push(path.concat([next])); }
     }
   }
-
-  if (!foundPath) {
-    outEl.textContent = "No accessible path found between these two points.";
-    return;
-  }
-
+  if (!foundPath) { outEl.textContent = "No accessible path found between these two points."; return; }
   var totalDist = 0;
   for (var j = 0; j < foundPath.length - 1; j++) {
     for (var k = 0; k < edges.length; k++) {
       var ed = edges[k];
-      if ((ed.a === foundPath[j] && ed.b === foundPath[j + 1]) ||
-          (ed.b === foundPath[j] && ed.a === foundPath[j + 1])) {
-        totalDist += ed.dist;
-        break;
-      }
+      if ((ed.a === foundPath[j] && ed.b === foundPath[j + 1]) || (ed.b === foundPath[j] && ed.a === foundPath[j + 1])) { totalDist += ed.dist; break; }
     }
   }
-
   var mins = Math.max(1, Math.ceil(totalDist / 60));
-  var stepsText = foundPath.map(function(nodeKey, idx) {
-    return (idx + 1) + ". " + nodes[nodeKey].name + " (" + nodes[nodeKey].floor + ")";
-  }).join("\n");
-
-  var modeTag = avoidStairs ? " [Lift / Flat Route]" : "";
-  outEl.textContent = "Distance: " + totalDist + " m (~" + mins + " min walk)" + modeTag + "\nStep-by-Step Route:\n" + stepsText;
-
-  focusMap(nodes[end].lat, nodes[end].lng);
-}
-
-function focusMap(lat, lng) {
-  var d = 0.0008;
-  var bbox = (lng - d) + "," + (lat - d) + "," + (lng + d) + "," + (lat + d);
-  var base = "https://www.openstreetmap.org/export/embed.html";
-  document.getElementById("mapFrame").src = base + "?bbox=" + bbox + "&layer=mapnik&marker=" + lat + "," + lng;
-}
-
-function locateUser() {
-  if (!navigator.geolocation) {
-    alert("GPS is not supported by your browser.");
-    return;
-  }
-  navigator.geolocation.getCurrentPosition(
-    function(pos) {
-      var uLat = pos.coords.latitude;
-      var uLng = pos.coords.longitude;
-      var dest = nodes[endSel.value];
-      var R = 6371000;
-      var dLat = (dest.lat - uLat) * Math.PI / 180;
-      var dLng = (dest.lng - uLng) * Math.PI / 180;
-      var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-              Math.cos(uLat * Math.PI / 180) * Math.cos(dest.lat * Math.PI / 180) *
-              Math.sin(dLng / 2) * Math.sin(dLng / 2);
-      var dist = Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
-      var distText = dist >= 1000 ? (dist / 1000).toFixed(2) + " km" : dist + " m";
-      var walkMins = Math.max(1, Math.ceil(dist / 60));
-      focusMap(uLat, uLng);
-      outEl.textContent = "Your Live GPS: " + uLat.toFixed(5) + ", " + uLng.toFixed(5) +
-        "\nDistance to " + dest.name + ": " + distText + " (~" + walkMins + " min walk)";
-    },
-    function() {
-      alert("Please allow Location access in your browser to calculate live GPS distance.");
-    }
-  );
-}
-
-function recenterCampus() {
-  focusMap(12.92485, 77.57845);
-  outEl.textContent = "Map recentered to HNN College of Engineering.";
-}
-
-recenterCampus();
+  var stepsText = foundPath.map(function(k, idx) { return (idx + 1) + ". " + nodes[k].name + " (" + nodes[k].floor + ")"; }).join("\n");
