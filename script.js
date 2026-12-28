@@ -126,6 +126,10 @@ function locateUser() {
   }, function() { alert("Please allow Location access to calculate live GPS distance."); });
 }
 
-function recenterCampus() { focusMap(12.92485, 77.57845); outEl.textContent = "Map recentered to HNN College of Engineering."; }
-recenterCampus();
+function recenterCampus() {
+  focusMap(12.92485, 77.57845);
+  findRoute();
+}
+
 var route = findRoute;
+recenterCampus();
