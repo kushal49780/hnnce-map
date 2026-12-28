@@ -26,8 +26,8 @@ const nodes = {
   MCA_BLOCK: { name: "MCA Block (3rd Sem Class & Lab)", floor: "In Front of Back Gate", lat: 12.92555, lng: 77.57865, desc: "3rd Sem classrooms, Staffroom (Right) & MCA Computer Labs." },
   SPORTS_ROOM: { name: "Sports Room & Washroom", floor: "Below MCA Block", lat: 12.92545, lng: 77.57865, desc: "Located below MCA Block: Indoor Sports equipment room and washrooms." },
   GROUND: { name: "College Ground", floor: "Right of Campus", lat: 12.925572, lng: 77.579086, desc: "Spacious outdoor College Ground on the right side of the campus." },
-  DEGREE_BLOCK: { name: "Degree Block (Left)", floor: "Past MCA (Left)", lat: 12.92485, lng: 77.57895, desc: "Walk a few steps past MCA Block — Degree Block is on the Left." },
-  PUC_BLOCK: { name: "PUC Block (Right)", floor: "Past MCA (Right)", lat: 12.92485, lng: 77.57925, desc: "Walk a few steps past MCA Block — PUC Block is on the Right." }
+  DEGREE_BLOCK: { name: "Degree Block (Left)", floor: "Past MCA (Left)", lat: 12.92485, lng: 77.57895, desc: "Walk a few steps past MCA Block - Degree Block is on the Left." },
+  PUC_BLOCK: { name: "PUC Block (Right)", floor: "Past MCA (Right)", lat: 12.92485, lng: 77.57925, desc: "Walk a few steps past MCA Block - PUC Block is on the Right." }
 };
 
 const edges = [
@@ -154,3 +154,63 @@ function findRoute() {
     for (var k = 0; k < edges.length; k++) {
       var ed = edges[k];
       if ((ed.a === foundPath[j] && ed.b === foundPath[j + 1]) ||
+          (ed.b === foundPath[j] && ed.a === foundPath[j + 1])) {
+        totalDist += ed.dist;
+        break;
+      }
+    }
+  }
+
+  var mins = Math.max(1, Math.ceil(totalDist / 60));
+  var stepsText = foundPath.map(function(nodeKey, idx) {
+    return (idx + 1) + ". " + nodes[nodeKey].name + " (" + nodes[nodeKey].floor + ")";
+  }).join("\n");
+
+  var modeTag = avoidStairs ? " [Lift / Flat Route]" : "";
+  outEl.textContent = "Distance: " + totalDist + " m (~" + mins + " min walk)" + modeTag + "\nStep-by-Step Route:\n" + stepsText;
+
+  focusMap(nodes[end].lat, nodes[end].lng);
+}
+
+function focusMap(lat, lng) {
+  var d = 0.0008;
+  var bbox = (lng - d) + "," + (lat - d) + "," + (lng + d) + "," + (lat + d);
+  var base = "https://www.openstreetmap.org/export/embed.html";
+  document.getElementById("mapFrame").src = base + "?bbox=" + bbox + "&layer=mapnik&marker=" + lat + "," + lng;
+}
+
+function locateUser() {
+  if (!navigator.geolocation) {
+    alert("GPS is not supported by your browser.");
+    return;
+  }
+  navigator.geolocation.getCurrentPosition(
+    function(pos) {
+      var uLat = pos.coords.latitude;
+      var uLng = pos.coords.longitude;
+      var dest = nodes[endSel.value];
+      var R = 6371000;
+      var dLat = (dest.lat - uLat) * Math.PI / 180;
+      var dLng = (dest.lng - uLng) * Math.PI / 180;
+      var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+              Math.cos(uLat * Math.PI / 180) * Math.cos(dest.lat * Math.PI / 180) *
+              Math.sin(dLng / 2) * Math.sin(dLng / 2);
+      var dist = Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+      var distText = dist >= 1000 ? (dist / 1000).toFixed(2) + " km" : dist + " m";
+      var walkMins = Math.max(1, Math.ceil(dist / 60));
+      focusMap(uLat, uLng);
+      outEl.textContent = "Your Live GPS: " + uLat.toFixed(5) + ", " + uLng.toFixed(5) +
+        "\nDistance to " + dest.name + ": " + distText + " (~" + walkMins + " min walk)";
+    },
+    function() {
+      alert("Please allow Location access in your browser to calculate live GPS distance.");
+    }
+  );
+}
+
+function recenterCampus() {
+  focusMap(12.92485, 77.57845);
+  outEl.textContent = "Map recentered to HNN College of Engineering.";
+}
+
+recenterCampus();
