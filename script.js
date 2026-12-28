@@ -102,3 +102,29 @@ function findRoute() {
   }
   var mins = Math.max(1, Math.ceil(totalDist / 60));
   var stepsText = foundPath.map(function(k, idx) { return (idx + 1) + ". " + nodes[k].name + " (" + nodes[k].floor + ")"; }).join("\n");
+outEl.textContent = "Distance: " + totalDist + " m (~" + mins + " min walk)" + (avoidStairs ? " [Lift / Flat Route]" : "") + "\nStep-by-Step Route:\n" + stepsText;
+  var destNode = nodes[end];
+  infoEl.textContent = destNode.name + " (" + destNode.floor + ")\n" + destNode.desc + "\nGPS: " + destNode.lat + ", " + destNode.lng;
+  focusMap(destNode.lat, destNode.lng);
+}
+
+function focusMap(lat, lng) {
+  var d = 0.0008, bbox = (lng - d) + "," + (lat - d) + "," + (lng + d) + "," + (lat + d);
+  var fr = document.getElementById("gmapFrame");
+  if (fr) fr.src = "https://" + "www.openstreetmap.org/export/embed.html?bbox=" + bbox + "&layer=mapnik&marker=" + lat + "," + lng;
+}
+
+function locateUser() {
+  if (!navigator.geolocation) { alert("GPS not supported."); return; }
+  navigator.geolocation.getCurrentPosition(function(pos) {
+    var uLat = pos.coords.latitude, uLng = pos.coords.longitude, dest = nodes[endSel.value], R = 6371000;
+    var dLat = (dest.lat - uLat) * Math.PI / 180, dLng = (dest.lng - uLng) * Math.PI / 180;
+    var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(uLat * Math.PI / 180) * Math.cos(dest.lat * Math.PI / 180) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    var dist = Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+    focusMap(uLat, uLng);
+    outEl.textContent = "Your Live GPS: " + uLat.toFixed(5) + ", " + uLng.toFixed(5) + "\nDistance to " + dest.name + ": " + (dist >= 1000 ? (dist / 1000).toFixed(2) + " km" : dist + " m") + " (~" + Math.max(1, Math.ceil(dist / 60)) + " min walk)";
+  }, function() { alert("Please allow Location access to calculate live GPS distance."); });
+}
+
+function recenterCampus() { focusMap(12.92485, 77.57845); outEl.textContent = "Map recentered to HNN College of Engineering."; }
+recenterCampus();
