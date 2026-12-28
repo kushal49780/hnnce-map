@@ -79,7 +79,9 @@ function searchPlace() {
 }
 
 function findRoute() {
-  var start = startSel.value, end = endSel.value, avoidStairs = document.getElementById("avoidStairs").checked;
+var start = startSel.value, end = endSel.value;
+  var cb = document.getElementById("avoidStairs") || document.getElementById("flatOnly") || document.getElementById("liftOnly") || document.querySelector("input[type='checkbox']");
+  var avoidStairs = cb ? cb.checked : false;
   if (start === end) { outEl.textContent = "You are already at " + nodes[start].name + "."; focusMap(nodes[start].lat, nodes[start].lng); return; }
   var queue = [[start]], visited = new Set([start]), foundPath = null;
   while (queue.length > 0) {
