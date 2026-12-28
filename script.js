@@ -71,27 +71,35 @@ const edges = [
 const startSel = document.getElementById("start");
 const endSel = document.getElementById("end");
 const listEl = document.getElementById("facilityList");
+const outEl = document.getElementById("output");
+if (outEl) outEl.style.whiteSpace = "pre-line";
 
-Object.keys(nodes).forEach(key => {
-  let label = nodes[key].name + " (" + nodes[key].floor + ")";
+Object.keys(nodes).forEach(function(key) {
+  var label = nodes[key].name + " (" + nodes[key].floor + ")";
   startSel.add(new Option(label, key));
   endSel.add(new Option(label, key));
 });
 startSel.value = "MAIN_GATE";
 endSel.value = "F2_LEFT_CLASS";
 
-function renderFacilities(filter = "") {
+function renderFacilities(filter) {
+  filter = filter || "";
   listEl.innerHTML = "";
-  Object.keys(nodes).forEach(key => {
-    let n = nodes[key];
+  Object.keys(nodes).forEach(function(key) {
+    var n = nodes[key];
     if (n.name.toLowerCase().includes(filter.toLowerCase()) ||
         n.floor.toLowerCase().includes(filter.toLowerCase()) ||
         n.desc.toLowerCase().includes(filter.toLowerCase())) {
-      let li = document.createElement("li");
-      li.innerHTML = "<strong>" + n.name + "</strong> <span class='badge'>" + n.floor + "</span><br><small>" + n.desc + "</small>";
-      li.onclick = () => {
+      var li = document.createElement("li");
+      li.style.whiteSpace = "pre-line";
+      li.textContent = n.name + " [" + n.floor + "]\n" + n.desc;
+      li.onclick = function() {
         focusMap(n.lat, n.lng);
-        document.getElementById("facilityInfo").innerHTML = "<b>" + n.name + "</b> (" + n.floor + ")<br>" + n.desc + "<br><small>GPS: " + n.lat + ", " + n.lng + "</small>";
+        var infoEl = document.getElementById("facilityInfo");
+        if (infoEl) {
+          infoEl.style.whiteSpace = "pre-line";
+          infoEl.textContent = n.name + " (" + n.floor + ")\n" + n.desc + "\nGPS: " + n.lat + ", " + n.lng;
+        }
       };
       listEl.appendChild(li);
     }
@@ -99,53 +107,50 @@ function renderFacilities(filter = "") {
 }
 renderFacilities();
 
-document.getElementById("searchBox").addEventListener("input", e => renderFacilities(e.target.value));
+document.getElementById("searchBox").addEventListener("input", function(e) {
+  renderFacilities(e.target.value);
+});
 
 function findRoute() {
-  let start = startSel.value;
-  let end = endSel.value;
-  let avoidStairs = document.getElementById("avoidStairs").checked;
+  var start = startSel.value;
+  var end = endSel.value;
+  var avoidStairs = document.getElementById("avoidStairs").checked;
 
   if (start === end) {
-    document.getElementById("output").innerHTML = "You are already at <b>" + nodes[start].name + "</b>.";
+    outEl.textContent = "You are already at " + nodes[start].name + ".";
     focusMap(nodes[start].lat, nodes[start].lng);
     return;
   }
 
-  let queue = [[start]];
-  let visited = new Set([start]);
-  let foundPath = null;
+  var queue = [[start]];
+  var visited = new Set([start]);
+  var foundPath = null;
 
   while (queue.length > 0) {
-    let path = queue.shift();
-    let curr = path[path.length - 1];
+    var path = queue.shift();
+    var curr = path[path.length - 1];
     if (curr === end) {
       foundPath = path;
       break;
     }
-    for (let edge of edges) {
+    for (var i = 0; i < edges.length; i++) {
+      var edge = edges[i];
       if (avoidStairs && !edge.flat) continue;
-      let next = edge.a === curr ? edge.b : (edge.b === curr ? edge.a : null);
+      var next = edge.a === curr ? edge.b : (edge.b === curr ? edge.a : null);
       if (next && !visited.has(next)) {
         visited.add(next);
-        queue.push([...path, next]);
+        queue.push(path.concat([next]));
       }
     }
   }
 
   if (!foundPath) {
-    document.getElementById("output").innerHTML = "No accessible path found between these two points.";
+    outEl.textContent = "No accessible path found between these two points.";
     return;
   }
 
-  let totalDist = 0;
-  for (let i = 0; i < foundPath.length - 1; i++) {
-    let e = edges.find(ed =>
-      (ed.a === foundPath[i] && ed.b === foundPath[i + 1]) ||
-      (ed.b === foundPath[i] && ed.a === foundPath[i + 1])
-    );
-    if (e) totalDist += e.dist;
-  }
-
-  let mins = Math.max(1, Math.ceil(totalDist / 60));
-  let stepsHtml = foundPath.map((k, idx) =>
+  var totalDist = 0;
+  for (var j = 0; j < foundPath.length - 1; j++) {
+    for (var k = 0; k < edges.length; k++) {
+      var ed = edges[k];
+      if ((ed.a === foundPath[j] && ed.b === foundPath[j + 1]) ||
