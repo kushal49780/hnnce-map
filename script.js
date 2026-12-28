@@ -132,4 +132,8 @@ function recenterCampus() {
 }
 
 var route = findRoute;
+var getDirections = findRoute;
+var calculateRoute = findRoute;
+var showDirections = findRoute;
+
 recenterCampus();
